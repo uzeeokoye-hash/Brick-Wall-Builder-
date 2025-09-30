@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brick Wall Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Brick Wall Builder</h1>
+            <div class="sound-controls">
+                <button class="sound-btn" id="bgm-toggle">🔊 BGM On</button>
+                <button class="sound-btn" id="sfx-toggle">🔊 SFX On</button>
+            </div>
+            <div class="game-info">
+                <div>Level: <span id="level">1</span></div>
+                <div>Score: <span id="score">0</span>/100</div>
+                <div>Lines: <span id="lines">0</span></div>
+            </div>
+        </header>
+        
+        <div class="game-area">
+            <div class="game-board" id="board"></div>
+            
+            <div class="side-panel">
+                <div class="next-piece">
+                    <h3>Next Brick</h3>
+                    <div class="next-piece-display" id="next-piece"></div>
+                </div>
+                <div class="level-info">
+                    <h3>Level Info</h3>
+                    <p>Speed: <span id="speed">1x</span></p>
+                    <p>Goal: 100 points</p>
+                    <p>10 pts per line</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="control-row">
+                <button class="control-btn" id="left-btn">← Left</button>
+                <button class="control-btn center-btn" id="pause-btn">Pause</button>
+                <button class="control-btn" id="right-btn">Right →</button>
+            </div>
+            <div class="control-row">
+                <button class="control-btn" id="rotate-btn">Rotate</button>
+                <button class="control-btn center-btn" id="restart-btn">Restart</button>
+                <button class="control-btn" id="drop-btn">Drop ↓</button>
+            </div>
+            <div class="control-row">
+                <button class="control-btn center-btn" id="quit-save-btn">Quit & Save</button>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <p>Build a wall with bricks. Complete horizontal lines to clear them (10 points each).</p>
+            <p>Reach 100 points to advance to the next level. Speed increases each level!</p>
+            <p>Use arrow keys or buttons to move and rotate bricks.</p>
+        </div>
+    </div>
+    
+    <div class="game-over" id="game-over">
+        <div class="message">Game Over!</div>
+        <div class="score-display">Final Score: <span id="final-score">0</span></div>
+        <div class="score-display">Level Reached: <span id="final-level">1</span></div>
+        <button class="control-btn center-btn" id="play-again-btn">Play Again</button>
+    </div>
+    
+    <div class="level-complete" id="level-complete">
+        <div class="message">Congratulations!</div>
+        <div class="message">Level Complete!</div>
+        <div class="score-display">Next Level: <span id="next-level">2</span></div>
+        <button class="control-btn center-btn" id="next-level-btn">Next Level</button>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="bgm" loop>
+        <source src="https://assets.codepen.io/1468070/bgm.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="clearSound">
+        <source src="https://assets.codepen.io/1468070/clear.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="levelUpSound">
+        <source src="https://assets.codepen.io/1468070/levelup.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="gameOverSound">
+        <source src="https://assets.codepen.io/1468070/gameover.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="dropSound">
+        <source src="https://assets.codepen.io/1468070/drop.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="moveSound">
+        <source src="https://assets.codepen.io/1468070/move.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
